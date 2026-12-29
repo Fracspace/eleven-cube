@@ -122,7 +122,7 @@ const cards: { h: string; p: string; art: React.ReactNode }[] = [
   },
   {
     h: "AI Voice Agents",
-    p: "Human-like voice AI that handles inbound support, outbound follow-ups, and scheduling—so you never miss a call.",
+    p: "Human-like voice AI that handles inbound support, outbound follow-ups, and scheduling, so you never miss a call.",
     art: (
       <>
         <circle cx="230" cy="150" r="104" fill="url(#d)" opacity=".7" />

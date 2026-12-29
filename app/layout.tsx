@@ -5,7 +5,7 @@ import "./globals.css";
 const host = Host_Grotesk({ subsets: ["latin"], variable: "--font-host", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Eleven-Cube — IT, AI Automation & Digital Marketing",
+  title: "Eleven-Cube | IT, AI Automation & Digital Marketing",
   description:
     "Eleven-Cube is your full-stack IT and digital marketing partner. AI automations, custom software, web and app development, and performance marketing.",
 };

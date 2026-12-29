@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 
 export const metadata: Metadata = {
-  title: "Terms of Service — Eleven-Cube",
+  title: "Terms of Service | Eleven-Cube",
   description: "The terms that apply to your use of the Eleven-Cube website.",
 };
 

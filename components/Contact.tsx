@@ -13,10 +13,10 @@ const help = [
 
 const budgets = [
   "Under $1,000 / ₹75,000",
-  "$1,000 – $5,000 / ₹75,000 – ₹4,00,000",
-  "$5,000 – $15,000 / ₹4,00,000 – ₹12,00,000",
+  "$1,000 to $5,000 / ₹75,000 to ₹4,00,000",
+  "$5,000 to $15,000 / ₹4,00,000 to ₹12,00,000",
   "$15,000+ / ₹12,00,000+",
-  "Not sure yet — let’s discuss",
+  "Not sure yet, let’s discuss",
 ];
 
 export default function Contact() {
@@ -79,7 +79,7 @@ export default function Contact() {
             </div>
             <div>
               <dt>Working hours</dt>
-              <dd>Monday – Saturday, 9:30 AM – 7:00 PM IST</dd>
+              <dd>Monday to Saturday, 9:30 AM to 7:00 PM IST</dd>
             </div>
           </dl>
           <p className="note">

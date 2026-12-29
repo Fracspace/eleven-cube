@@ -39,7 +39,7 @@ export const clients: Client[] = [
     summary: "Helping a premier hospitality academy attract, engage, and convert aspiring industry leaders.",
     services: ["Web Development", "Graphic Design", "Social Media Management"],
     challenge:
-      "Prospective students and parents need clear, accessible information on courses, curriculum, and academy credentials—alongside a consistent visual presence to stay top-of-mind.",
+      "Prospective students and parents need clear, accessible information on courses, curriculum, and academy credentials, alongside a consistent visual presence to stay top-of-mind.",
     solution:
       "We developed the academy website to clearly present its programs and offerings, supported by ongoing graphic design and social media management to build authority and engagement.",
     result: "Courses, curriculum, and credentials now live in one clear website, with design and social media handled by the same team.",
@@ -51,7 +51,7 @@ export const clients: Client[] = [
     summary: "Elevating digital brand presence and investor acquisition for a standout resort destination.",
     services: ["Web Development", "Digital Marketing", "Go-To-Market Lead Generation"],
     challenge:
-      "Investors evaluating fractional resort ownership need a clear, immersive view of the property’s features and amenities—alongside a structured go-to-market engine to generate qualified buyer leads.",
+      "Investors evaluating fractional resort ownership need a clear, immersive view of the property’s features and amenities, alongside a structured go-to-market engine to generate qualified buyer leads.",
     solution:
       "We built a website designed to showcase the property’s features and amenities so prospective investors can evaluate the opportunity and buy fractions with confidence, backed by digital marketing solutions to drive leads and launch the offering into the market.",
     result: "Investors can explore the property’s features and amenities in one place, with lead generation supporting the market launch.",
@@ -77,7 +77,7 @@ export const clients: Client[] = [
     challenge:
       "Local laundry customers expect fast, low-friction booking and updates without navigating complex portals, while the business needs steady local awareness.",
     solution:
-      "We delivered a website paired with WhatsApp-based order management for laundry services—streamlining how orders are placed and coordinated—backed by social media management.",
+      "We delivered a website paired with WhatsApp-based order management for laundry services, streamlining how orders are placed and coordinated, backed by social media management.",
     result: "Orders are placed and coordinated on WhatsApp, so customers have no separate portal to learn.",
   },
   {

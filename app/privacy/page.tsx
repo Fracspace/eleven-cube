@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — Eleven-Cube",
+  title: "Privacy Policy | Eleven-Cube",
   description: "How Eleven-Cube collects, uses and protects your personal information.",
 };
 
