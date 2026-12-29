@@ -1,12 +1,12 @@
 import Logo from "./Logo";
 
-export default function Footer() {
+export default function Footer({ home = "#top" }: { home?: string }) {
   return (
     <footer>
       <div className="wrap">
         <div className="ft">
           <div>
-            <Logo />
+            <Logo href={home} />
             <p className="soft">Full-stack IT, AI Automation, and Digital Marketing Agency.</p>
           </div>
           <div>
@@ -32,8 +32,8 @@ export default function Footer() {
         </div>
         <div className="end">
           <span>© 2026 Eleven-Cube. All rights reserved.</span>
-          <span>Privacy Policy</span>
-          <span>Terms of Service</span>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/terms">Terms of Service</a>
         </div>
       </div>
     </footer>

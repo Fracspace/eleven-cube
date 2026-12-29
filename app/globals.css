@@ -113,3 +113,15 @@ footer{padding:80px var(--gut) 32px;border-top:1px solid var(--line);background:
 @media(max-width:760px){.ft{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 20px}.ft>:first-child{grid-column:1/-1}}
 
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* legal pages */
+.legal{padding-top:calc(68px + clamp(56px,8vw,110px))}
+.legal .wrap{max-width:760px}
+.legal h1{font-size:clamp(38px,5vw,64px)}
+.legal .upd{margin:14px 0 clamp(36px,5vw,60px);font-size:15px}
+.legal h2{font-size:clamp(23px,2.2vw,28px);line-height:1.2;letter-spacing:-.02em;margin:48px 0 14px;color:var(--ink)}
+.legal p,.legal li{color:#c4dacf}.legal p+p{margin-top:14px}
+.legal ul{margin:12px 0 0;padding-left:22px}.legal li{padding:3px 0}
+.legal a{color:var(--mint);text-underline-offset:4px}
+.legal .no{border-bottom:1px dashed #3aa37d}
+.end a{text-decoration:none;transition:color .2s}.end a:hover{color:var(--mint)}
