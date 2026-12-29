@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eleven-Cube website</title>
+<meta name="claude:search" content="Marketing website design for Eleven-Cube, an IT, AI automation and digital marketing agency. Visitors scroll through a pinned 3D cube story, services, client work, process and a project inquiry form. Black and green gradients with Apple-style smooth scroll animation. Also: agency landing page, homepage, SaaS-style site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..700&display=swap">
+<style>
+:root{color-scheme:dark;--black:#010302;--pit:#03100b;--forest:#07291d;--moss:#0e4a35;--emerald:#17b881;--mint:#7ff2c4;--ink:#f1fbf6;--soft:#a5bfb3;--line:rgba(150,235,198,.17);
+--btn:linear-gradient(100deg,#1fc78d,#8df5cb);--text:linear-gradient(105deg,#fff 15%,#8ff3cc 62%,#22c48b);--gut:max(20px,5vw);--e:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--black)}
+body{margin:0;background:var(--black);color:var(--ink);font:400 17px/1.6 "Host Grotesk","Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:500;line-height:1.06;letter-spacing:-.03em;text-wrap:balance}
+h2{font-size:clamp(34px,5.2vw,68px)}h3{font-size:clamp(23px,2.2vw,30px);line-height:1.15;letter-spacing:-.02em}
+p{text-wrap:pretty}a{color:inherit}.soft{color:var(--soft)}.tag{color:var(--mint);font-size:16px;margin-bottom:18px}
+.grad{background:var(--text);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.12em}
+.wrap{max-width:1240px;margin-inline:auto}.sec{padding:clamp(88px,13vw,190px) var(--gut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:12px;border:1px solid rgba(190,245,221,.32);font:500 16px/1.2 inherit;font-family:inherit;color:var(--ink);background:rgba(3,16,11,.5);text-decoration:none;cursor:pointer;transition:border-color .25s,background-color .25s,filter .25s}
+.btn:hover{border-color:var(--mint)}.btn.go{background:var(--btn);border:0;color:#01130c}.btn.go:hover{filter:brightness(1.1)}
+:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a4f8d8"/><stop offset="1" stop-color="#149c6d"/></linearGradient>
+<linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#14614a"/><stop offset="1" stop-color="#05201650"/></linearGradient>
+<linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2bd59a" stop-opacity=".55"/><stop offset="1" stop-color="#2bd59a" stop-opacity="0"/></linearGradient>
+<symbol id="cube" viewBox="0 0 40 44"><path d="M20 1 38 11 20 21 2 11Z" fill="#a4f8d8"/><path d="M2 14 18.500 23.200V43L2 33.500Z" fill="#17b881"/><path d="M38 14 21.500 23.200V43L38 33.500Z" fill="#0c5f45"/></symbol>
+</defs></svg>
+
+<style>
+header{position:fixed;z-index:20;inset:0 0 auto;padding:0 var(--gut);background:linear-gradient(rgba(1,3,2,.86),rgba(1,3,2,.5));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(150,235,198,.1)}
+header .wrap{height:68px;display:flex;align-items:center;gap:32px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:600;font-size:19px;letter-spacing:-.02em;text-decoration:none;margin-right:auto;min-height:44px}.logo svg{width:24px;height:27px}
+nav{display:flex;gap:4px}nav a{padding:10px 13px;font-size:15px;color:var(--soft);text-decoration:none;transition:color .2s}nav a:hover{color:#fff}
+header .btn{min-height:44px;padding:0 18px;font-size:15px}#menu{display:none}
+@media(max-width:980px){header .wrap{gap:10px}#menu{display:inline-flex}nav{display:none;position:absolute;inset:68px 0 auto;flex-direction:column;background:#020a07;padding:12px var(--gut) 24px;border-bottom:1px solid var(--line)}nav.open{display:flex}nav a{font-size:20px;padding:12px 0;color:var(--ink)}}
+@media(max-width:460px){header .btn{padding:0 13px;font-size:14px}.logo{font-size:17px}.logo svg{width:20px}header .long{display:none}}
+
+.story{position:relative;height:600vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(60vw 75vh at 82% 45%,#0b5a40 0,#06301f 38%,transparent 72%),radial-gradient(50vw 50vh at 45% 108%,#07402d,transparent 70%),var(--black)}
+.stage::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 148px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/148px 100%;-webkit-mask:radial-gradient(75% 80% at 80% 30%,#000,transparent);mask:radial-gradient(75% 80% at 80% 30%,#000,transparent);opacity:.55}
+.stage::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,var(--black));pointer-events:none}
+#gl{position:absolute;z-index:1;inset:0;width:100%;height:100%}.fallback{position:absolute;right:9vw;top:24%;height:52%;width:38vw}
+.lay{position:absolute;z-index:2;inset:68px var(--gut) 0;display:flex;align-items:center}
+.lay>.wrap{width:100%}
+.hero h1{font-size:clamp(42px,6.1vw,88px)}.hero h1 span{display:block}
+.hero p{max-width:33em;margin:26px 0 34px;font-size:clamp(17px,1.35vw,20px);line-height:1.55;color:#c9ddd3}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.trust{position:absolute;bottom:30px;left:0;right:0;font-size:15px;color:var(--soft)}
+.mid{align-items:flex-end;padding-bottom:9vh;text-align:center}.mid h2{font-size:clamp(36px,6vw,84px);max-width:13em;margin-inline:auto}
+.pil .t{margin-left:auto;width:min(46%,500px)}.pil h2{font-size:clamp(34px,4.4vw,60px);margin-bottom:22px}.pil p{font-size:clamp(17px,1.5vw,21px);color:#c4dacf}
+.js .lay:not(.hero){opacity:0;visibility:hidden}
+#about{position:absolute;top:21.5%}
+@media(max-width:860px){.stage{background:radial-gradient(120vw 60vh at 60% 62%,#0a4e38 0,#052a1c 45%,transparent 75%),var(--black)}
+.hero{align-items:flex-start;padding-top:clamp(20px,5vh,56px)}.hero p{margin:14px 0 20px;font-size:16px;line-height:1.5}.hero .btn{padding:0 16px;font-size:15px;min-height:48px}.trust{bottom:16px;font-size:14px;line-height:1.4}
+.pil{align-items:flex-end;padding-bottom:9vh}.pil .t{width:100%;max-width:560px;margin:0}.pil h2{margin-bottom:14px}.fallback{top:52%;height:34%;width:70vw;right:15vw}}
+@media(max-width:400px),(max-height:700px){.trust{display:none}}
+/* reduced motion: the story becomes ordinary stacked sections */
+.still .story{height:auto}.still .stage{position:relative;height:auto}.still .lay{position:relative;inset:auto;margin:0 var(--gut);min-height:70vh;opacity:1;visibility:visible}.still .hero{min-height:100svh}.still #gl{height:100vh}
+</style>
+
+<header><div class="wrap">
+<a class="logo" href="#top"><svg aria-hidden="true"><use href="#cube"/></svg>Eleven-Cube</a>
+<nav id="nav" aria-label="Main"><a href="#top">Home</a><a href="#services">Services</a><a href="#work">Work &amp; Clients</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<a class="btn go" href="#contact">Book a&nbsp;<span class="long">Free Strategy&nbsp;</span>Call</a>
+<button class="btn" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+</div></header>
+
+<main>
+<section class="story" id="top">
+<span id="about"></span>
+<div class="stage">
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="lay hero" data-a="-1" data-b=".05"><div class="wrap">
+<h1><span class="grad">Build Smarter.<br>Market Louder.<br>Scale Faster.</span></h1>
+<p>Eleven-Cube is your full-stack IT and digital marketing partner. From AI-powered automations and custom software to high-converting performance marketing, we engineer the systems and campaigns that grow modern businesses.</p>
+<div class="row"><a class="btn go" href="#contact">Start Your Project</a><a class="btn" href="#services">Explore Our Services</a></div>
+</div><div class="trust wrap">Powering growth across PropTech, Hospitality, E-Commerce, Logistics, and Creative Services.</div></div>
+<div class="lay mid" data-a=".19" data-b=".31"><div class="wrap"><p class="tag">Who We Are</p><h2 class="grad">Technology Meets Storytelling Under One Roof.</h2></div></div>
+<div class="lay pil" data-a=".43" data-b=".54"><div class="wrap"><div class="t"><h2 class="grad">AI-First Execution</h2><p>We don’t just build standard tools; we integrate intelligent automations, chatbots, and voice agents that save hours and capture leads 24/7.</p></div></div></div>
+<div class="lay pil" data-a=".64" data-b=".75"><div class="wrap"><div class="t"><h2 class="grad">Design That Converts</h2><p>From crisp graphic design to high-retention video editing, every visual is crafted to turn viewers into paying customers.</p></div></div></div>
+<div class="lay pil" data-a=".85" data-b="2"><div class="wrap"><div class="t"><h2 class="grad">Cross-Industry Expertise</h2><p>Whether you are in PropTech, hospitality, e-commerce, or global trade, we tailor our tech and marketing stacks to your exact industry dynamics.</p></div></div></div>
+</div>
+</section>
+
+<style>
+.say{padding-block:clamp(110px,20vh,240px)}.say p{max-width:23em;font-size:clamp(27px,4vw,54px);line-height:1.24;letter-spacing:-.025em;font-weight:500}
+</style>
+<section class="sec say"><div class="wrap"><p id="say">Most agencies force you to choose between great engineering and great marketing. At Eleven-Cube, we bridge the gap. We build the digital foundations—websites, apps, custom software, and intelligent AI agents—and then drive the right audience straight to them through data-backed marketing and scroll-stopping creative. One team, one strategy, zero friction.</p></div></section>
+
+<style>
+.hs{position:relative;background:linear-gradient(var(--black),#041a12 30%,#041a12 70%,var(--black))}
+.pin{padding:110px 0 90px}.hs h2{width:fit-content;margin-left:var(--gut);margin-bottom:clamp(28px,5vh,56px)}
+.hs .top{max-width:calc(1240px + 2*var(--gut));margin-inline:auto;position:relative}
+.track{display:flex;gap:20px;padding:0 var(--gut);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);scrollbar-width:none}.track::-webkit-scrollbar{display:none}
+.card{flex:none;width:min(82vw,460px);scroll-snap-align:start;border-radius:22px;overflow:hidden;background:linear-gradient(155deg,#0d4431,#06211700 70%),#04140e;display:flex;flex-direction:column}
+.card svg{display:block;width:100%;height:auto}.card div{padding:22px 30px 34px}.card p{margin-top:12px;color:#b9d1c6}
+.nav{display:flex;gap:10px;padding:24px var(--gut) 0}.nav .btn{width:52px;padding:0}
+.hs.on .pin{position:sticky;top:0;height:100vh;padding:68px 0 0;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.hs.on .track{overflow:visible;width:max-content;will-change:transform;padding-inline:max(var(--gut),calc((100vw - 1240px)/2))}.hs.on .top{width:100%}.hs.on .nav{display:none}
+.hs.on .card{width:clamp(380px,33vw,470px)}@media(max-height:760px){.hs.on .card{width:360px}.hs.on h2{font-size:42px;margin-bottom:24px}.hs.on .card p{font-size:16px;line-height:1.5}.hs.on .card div{padding-bottom:24px}}
+</style>
+<section class="hs" id="services"><div class="pin">
+<div class="top"><h2 class="grad">IT &amp; AI Solutions</h2></div>
+<div class="track" id="track" tabindex="0" aria-label="IT and AI services">
+<article class="card"><svg viewBox="0 0 460 270" aria-hidden="true"><g><path d="M70 60h330a14 14 0 0 1 14 14v196H56V74a14 14 0 0 1 14-14Z" fill="#021009" stroke="#2f8f6d"/><path d="M56 92h358" stroke="#2f8f6d"/><circle cx="75" cy="76" r="4" fill="#7ff2c4"/><circle cx="90" cy="76" r="4" fill="#1f7f5d"/><circle cx="105" cy="76" r="4" fill="#1f7f5d"/><rect x="82" y="120" width="140" height="16" rx="4" fill="#dffbef"/><rect x="82" y="144" width="104" height="16" rx="4" fill="#7ff2c4"/><rect x="82" y="176" width="126" height="7" rx="3" fill="#2f6b55"/><rect x="82" y="190" width="98" height="7" rx="3" fill="#2f6b55"/><rect x="82" y="214" width="70" height="24" rx="6" fill="url(#g)"/><path d="M250 118h138v128H250Z" fill="url(#d)"/><path d="m319 138 44 25v49l-44 25-44-25v-49Z" fill="url(#g)" opacity=".9"/><path d="m275 163 44 25 44-25M319 188v49" stroke="#04140e" stroke-width="3" fill="none"/></g></svg><div><h3>Web Development</h3><p>Fast, responsive, SEO-ready websites built to impress visitors and convert traffic into inquiries.</p></div></article>
+<article class="card"><svg viewBox="0 0 460 270" aria-hidden="true"><rect x="252" y="78" width="124" height="240" rx="22" fill="#031a11" stroke="#1f7f5d"/><rect x="268" y="110" width="92" height="60" rx="10" fill="url(#d)"/><rect x="268" y="182" width="92" height="12" rx="4" fill="#1c5c46"/><rect x="268" y="204" width="66" height="12" rx="4" fill="#1c5c46"/><rect x="112" y="40" width="154" height="290" rx="28" fill="#020d08" stroke="#7ff2c4" stroke-width="1.500"/><rect x="166" y="52" width="46" height="11" rx="6" fill="#0f3d2d"/><rect x="130" y="84" width="80" height="13" rx="4" fill="#dffbef"/><rect x="130" y="110" width="118" height="78" rx="14" fill="url(#g)"/><path d="m146 170 22-24 18 14 32-34" stroke="#02130c" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="130" y="202" width="54" height="54" rx="12" fill="url(#d)"/><rect x="194" y="202" width="54" height="54" rx="12" fill="url(#d)"/></svg><div><h3>App Development</h3><p>Intuitive iOS and Android applications engineered for seamless user experiences and scalable performance.</p></div></article>
+<article class="card"><svg viewBox="0 0 460 270" aria-hidden="true"><g stroke="#256f55"><path d="M56 62h108v208H56z" fill="#020f0a"/><path d="M176 62h108v208H176z" fill="#020f0a"/><path d="M296 62h108v208H296z" fill="#020f0a"/></g><g fill="#8fdcbc"><rect x="70" y="78" width="46" height="8" rx="3"/><rect x="190" y="78" width="60" height="8" rx="3"/><rect x="310" y="78" width="38" height="8" rx="3"/></g><g fill="url(#d)"><rect x="68" y="100" width="84" height="48" rx="8"/><rect x="68" y="156" width="84" height="48" rx="8"/><rect x="68" y="212" width="84" height="48" rx="8"/><rect x="188" y="156" width="84" height="48" rx="8"/><rect x="308" y="100" width="84" height="48" rx="8"/></g><g transform="rotate(-5 240 126)"><rect x="196" y="98" width="100" height="56" rx="9" fill="url(#g)"/><rect x="208" y="111" width="54" height="8" rx="3" fill="#02130c"/><rect x="208" y="127" width="74" height="6" rx="3" fill="#0b5a40"/></g></svg><div><h3>Custom Software Development</h3><p>Tailored internal tools, CRMs, and enterprise platforms built around your exact operational workflows.</p></div></article>
+<article class="card"><svg viewBox="0 0 460 270" aria-hidden="true"><g fill="#03150e" stroke="#2f8f6d"><path d="M48 74h104l16 46H64Z"/><path d="M64 180h104l16 46H80Z"/><path d="M322 128h90l16 46h-90Z"/></g><path d="M160 97c36 0 20 52 48 52M176 203c30 0 14-52 34-52M296 151h34" fill="none" stroke="#7ff2c4" stroke-width="2" stroke-dasharray="5 5"/><path d="M194 120h92l22 62h-92Z" fill="url(#g)"/><path d="m254 131-15 24h12l-4 17 16-24h-12Z" fill="#02130c"/><g fill="#8fdcbc" font-size="14" text-anchor="middle"><text x="108" y="102">New lead</text><text x="124" y="208">Form fill</text><text x="375" y="156">CRM</text></g></svg><div><h3>AI Automations</h3><p>Eliminate repetitive manual tasks by connecting your apps, CRMs, and databases with smart automated workflows.</p></div></article>
+<article class="card"><svg viewBox="0 0 460 270" aria-hidden="true"><g font-size="15"><path d="M72 54h210a16 16 0 0 1 16 16v26a16 16 0 0 1-16 16H56V70a16 16 0 0 1 16-16Z" fill="#0c3a2a"/><text x="76" y="88" fill="#dffbef">Do you have a slot tomorrow?</text><path d="M172 128h216a16 16 0 0 1 16 16v44H172a16 16 0 0 1-16-16v-28a16 16 0 0 1 16-16Z" fill="url(#g)"/><text x="176" y="163" fill="#02130c">Yes, 11 AM is open. Book it?</text><path d="M72 204h70a16 16 0 0 1 16 16v26a16 16 0 0 1-16 16H56v-42a16 16 0 0 1 16-16Z" fill="#0c3a2a"/><g fill="#7ff2c4"><circle cx="90" cy="233" r="4"/><circle cx="106" cy="233" r="4" opacity=".7"/><circle cx="122" cy="233" r="4" opacity=".4"/></g></g></svg><div><h3>AI Chatbots</h3><p>24/7 intelligent chat assistants trained on your business data to answer queries, qualify leads, and book appointments instantly.</p></div></article>
+<article class="card"><svg viewBox="0 0 460 270" aria-hidden="true" id="wave"><circle cx="230" cy="150" r="104" fill="url(#d)" opacity=".7"/><circle cx="230" cy="150" r="66" fill="#031a11"/></svg><div><h3>AI Voice Agents</h3><p>Human-like voice AI that handles inbound support, outbound follow-ups, and scheduling—so you never miss a call.</p></div></article>
+</div>
+<div class="nav"><button class="btn" data-dir="-1" aria-label="Previous service">←</button><button class="btn" data-dir="1" aria-label="Next service">→</button></div>
+</div></section>
+
+<style>
+.mk h2,.work h2,.how h2{width:fit-content}.mk h2{margin-bottom:clamp(40px,6vw,80px)}
+.pair{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(56px,7vw,104px) 24px}
+.pair article{grid-column:span 5}.pair .big{grid-column:span 7}.pair svg{display:block;width:100%;height:clamp(230px,29vw,370px);border-radius:22px;background:linear-gradient(200deg,#0f5b41,#052317 58%,#020b07)}
+.pair h3{margin-top:26px}.pair p{margin-top:10px;max-width:32em}
+@media(max-width:760px){.pair article,.pair .big{grid-column:1/-1}}
+</style>
+<section class="sec mk"><div class="wrap"><h2 class="grad">Creative &amp; Marketing Services</h2>
+<div class="pair">
+<article class="big"><svg viewBox="0 0 700 370" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 312C110 300 150 262 236 258s120-24 190-86S572 78 700 52v318H0Z" fill="url(#f)"/><path d="M0 312C110 300 150 262 236 258s120-24 190-86S572 78 700 52" fill="none" stroke="#a4f8d8" stroke-width="4"/><path d="M0 210c140 14 260 42 380 72s210 34 320 40" fill="none" stroke="#3aa37d" stroke-width="2.500" stroke-dasharray="7 8"/><circle cx="426" cy="172" r="9" fill="#02130c" stroke="#dffbef" stroke-width="4"/><g font-size="17" fill="#dffbef"><text x="444" y="196">Revenue</text><text x="444" y="280" fill="#8fdcbc">Acquisition cost</text></g></svg><h3>Performance Marketing</h3><p class="soft">ROI-focused paid ad campaigns across Google, Meta, and LinkedIn designed to lower acquisition costs and maximize revenue.</p></article>
+<article><svg viewBox="0 0 500 370" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="rotate(-9 250 185)"><g fill="#0b4632"><rect x="80" y="-20" width="106" height="132" rx="14"/><rect x="80" y="126" width="106" height="132" rx="14"/><rect x="80" y="272" width="106" height="132" rx="14"/><rect x="200" y="-60" width="106" height="132" rx="14"/><rect x="200" y="232" width="106" height="132" rx="14"/><rect x="320" y="-10" width="106" height="132" rx="14"/><rect x="320" y="136" width="106" height="132" rx="14"/><rect x="320" y="282" width="106" height="132" rx="14"/></g><rect x="200" y="86" width="106" height="132" rx="14" fill="url(#g)"/><path d="M253 172c-34-20-24-46-8-42 5 1 7 5 8 8 1-3 3-7 8-8 16-4 26 22-8 42Z" fill="#02130c"/><path d="m80 236 38-44 26 24 18-16 24 28v16a14 14 0 0 1-14 14H94a14 14 0 0 1-14-14Z" fill="#1f8f69"/><circle cx="374" cy="194" r="26" fill="#1f8f69"/><path d="m366 180 24 14-24 14Z" fill="#a4f8d8"/></g></svg><h3>Social Media Management</h3><p class="soft">End-to-end content planning, posting, community management, and growth strategies that build loyal brand audiences.</p></article>
+<article><svg viewBox="0 0 500 370" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#3aa37d"><path d="M120 60h260v250H120z"/><path d="M250 30v310M90 185h320" stroke-dasharray="4 7"/></g><path d="M250 74 346 130v110l-96 56-96-56V130Z" fill="url(#g)"/><path d="M154 130 250 185l96-55M250 185v111" stroke="#04281b" stroke-width="5" fill="none"/><path d="M250 74C330 30 420 60 430 126" stroke="#dffbef" stroke-width="2" fill="none"/><g fill="#02130c" stroke="#dffbef" stroke-width="2"><rect x="244" y="68" width="12" height="12"/><rect x="340" y="124" width="12" height="12"/><rect x="340" y="234" width="12" height="12"/><rect x="244" y="290" width="12" height="12"/><rect x="148" y="234" width="12" height="12"/><rect x="148" y="124" width="12" height="12"/><circle cx="430" cy="126" r="6"/></g></svg><h3>Graphic Design</h3><p class="soft">Cohesive brand identities, ad creatives, pitch decks, and social visuals that make your business instantly recognizable.</p></article>
+<article class="big"><svg viewBox="0 0 700 370" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="210" y="34" width="280" height="158" rx="12" fill="#02130c"/><path d="M210 192v-40l70-60 60 48 44-34 106 74v0a12 12 0 0 1-12 12H222Z" fill="#137a57"/><circle cx="430" cy="78" r="18" fill="#a4f8d8"/><circle cx="350" cy="113" r="30" fill="#f1fbf6"/><path d="m342 98 24 15-24 15Z" fill="#02130c"/><g fill="#02130c"><rect x="40" y="226" width="620" height="38" rx="8"/><rect x="40" y="272" width="620" height="38" rx="8"/><rect x="40" y="318" width="620" height="30" rx="8"/></g><g fill="#1f8f69"><rect x="44" y="230" width="150" height="30" rx="6"/><rect x="198" y="230" width="96" height="30" rx="6"/><rect x="420" y="230" width="180" height="30" rx="6"/><rect x="120" y="276" width="110" height="30" rx="6"/><rect x="380" y="276" width="140" height="30" rx="6"/></g><rect x="298" y="230" width="118" height="30" rx="6" fill="url(#g)"/><path d="M52 333h590" stroke="#2bd59a" stroke-width="14" stroke-dasharray="3 5"/><path d="M350 214v140" stroke="#fff" stroke-width="2.500"/><path d="M341 208h18v10l-9 9-9-9Z" fill="#fff"/></svg><h3>Video Editing</h3><p class="soft">High-impact short-form reels, brand films, and promotional edits engineered to hook viewers and drive engagement.</p></article>
+</div></div></section>
+
+<style>
+.work{background:linear-gradient(var(--black),#04150f 40%,var(--black))}
+.work .lead{max-width:36em;margin:22px 0 clamp(44px,6vw,80px);font-size:19px}
+.cl{border-top:1px solid var(--line)}.cl:last-child{border-bottom:1px solid var(--line)}
+.cl button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:minmax(0,1.150fr) minmax(0,1fr) 28px;gap:24px;align-items:center;padding:clamp(20px,2.3vw,32px) 0;transition:color .25s}
+.cl button:focus-visible{outline:2px solid var(--mint);outline-offset:4px}.cl button:hover{color:var(--mint)}
+.cl strong{font-weight:500;font-size:clamp(27px,3.7vw,50px);line-height:1.08;letter-spacing:-.03em}.cl span{color:var(--soft)}
+.cl i{width:20px;height:20px;background:linear-gradient(var(--mint) 0 0) center/100% 2px no-repeat,linear-gradient(var(--mint) 0 0) center/2px 100% no-repeat;transition:transform .5s var(--e)}.cl.open i{transform:rotate(135deg)}
+.fold{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .6s var(--e),visibility .6s}.open .fold{grid-template-rows:1fr;visibility:visible}.fold>div{overflow:hidden}
+.case{display:grid;grid-template-columns:minmax(0,1.150fr) minmax(0,1fr) 28px;gap:24px;padding:8px 0 52px}
+.case .sum{font-size:20px;line-height:1.45;max-width:24em;margin-bottom:24px}.case h4{margin:0 0 6px;font-weight:500;font-size:17px;color:var(--mint)}.case h4+p{margin-bottom:26px;color:#c4dacf}
+.sv{list-style:none;margin:0 0 18px;padding:0;font-size:17px;line-height:1.75}
+.case dl{gap:16px}.case dt{color:var(--ink);font-weight:500;font-size:17px}.case dd{font-size:16px;line-height:1.55;color:#b4cdc1}
+.res{grid-column:1/-1;margin-top:16px;padding:clamp(24px,3vw,38px);border-radius:18px;background:linear-gradient(110deg,#11694b,#07291d 75%)}.case .res h4{margin-bottom:14px}
+.res>div{display:flex;flex-wrap:wrap;gap:20px 56px;align-items:end}.num{font-size:17px;color:#d3e8de}.num b{display:block;font-weight:500;font-size:clamp(46px,5.500vw,76px);line-height:1;letter-spacing:-.04em;color:var(--ink);margin-bottom:8px}.out{flex:1 1 260px;max-width:34em;font-size:19px;line-height:1.5}
+.case a{color:var(--mint);text-underline-offset:5px;display:inline-block;padding:10px 0}
+.todo{border:1px dashed #3aa37d;border-radius:10px;padding:12px 16px;font-size:15px;color:#a9cdbd}
+@media(max-width:760px){.cl button{grid-template-columns:minmax(0,1fr) 24px;gap:4px 16px}.cl button span{grid-row:2}.cl i{grid-column:2;grid-row:1}.case{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec work" id="work"><div class="wrap"><p class="tag">Trusted By</p><h2 class="grad">Powering Forward-Thinking Brands Across Industries</h2>
+<p class="lead soft">From luxury resorts and D2C e-commerce to global export platforms, ambitious businesses trust Eleven-Cube to build and amplify their digital presence.</p>
+<div id="clients"></div></div></section>
+
+<style>
+.how .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(36px,6vh,70px);padding-bottom:150px;list-style:none;padding-left:0;margin-bottom:0}
+.how li{--on:0;position:relative;transform:translateY(calc(var(--i)*48px));padding:28px 26px 30px 44px;min-height:250px}
+.how li::before,.how li::after{content:"";position:absolute;inset:0 -1px 0 0;transform:skewX(9deg);border:1px solid rgba(150,235,198,.28);border-radius:8px}
+.how li::after{background:linear-gradient(135deg,#1fae7c,#0a4a35);border-color:var(--mint);opacity:var(--on)}
+.how li>*{position:relative;z-index:1}.how b{display:block;font-weight:500;font-size:19px;color:var(--mint);margin-bottom:32px}.how li p{margin-top:12px;font-size:16.500px;line-height:1.5;color:#d3e8de}.how h3{font-size:clamp(20px,1.900vw,26px)}
+.how.on{height:300vh;padding-block:0}.how.on .hold{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:68px}
+@media(max-width:980px){.how .steps{grid-template-columns:minmax(0,1fr);gap:14px;padding:0}.how li{transform:none;margin-left:calc(var(--i)*4%);min-height:0;padding:24px 30px 26px}.how li::before,.how li::after{transform:none}.how b{margin-bottom:10px}.how li p{max-width:34em}}
+</style>
+<section class="sec how" id="process"><div class="hold wrap"><h2 class="grad">From Idea to Impact in Four Clear Steps</h2>
+<ol class="steps">
+<li style="--i:0"><b>01</b><h3>Discover &amp; Audit</h3><p>We map out your business goals, technical bottlenecks, and market opportunities.</p></li>
+<li style="--i:1"><b>02</b><h3>Architect &amp; Plan</h3><p>We design a unified roadmap combining the right tech stack, AI tools, and marketing channels.</p></li>
+<li style="--i:2"><b>03</b><h3>Build &amp; Launch</h3><p>Our developers, AI engineers, and creative team execute in agile sprints with full transparency.</p></li>
+<li style="--i:3"><b>04</b><h3>Optimize &amp; Scale</h3><p>Post-launch, we track analytics, refine ad performance, and upgrade systems to keep you ahead.</p></li>
+</ol></div></section>
+
+<style>
+.cta{--c:0;color:#01130c;background:radial-gradient(60% 120% at 85% 0,#d3fdea,transparent 70%),linear-gradient(115deg,#12a273,#3bdca3 55%,#9df7d2);clip-path:inset(0 calc(var(--c)*7vw) round calc(var(--c)*36px));padding-block:clamp(100px,17vw,220px);text-align:center}
+.cta h2{font-size:clamp(40px,7.4vw,104px)}.cta p{max-width:34em;margin:26px auto 36px;font-size:clamp(18px,1.600vw,22px)}.cta .btn{background:#01130c;border:0;min-height:58px;padding:0 32px}.cta .btn:hover{background:#06301f}.cta small a{white-space:nowrap}.cta small{display:block;margin-top:24px;font-size:16px}.cta :focus-visible{outline-color:#01130c}
+</style>
+<section class="sec cta" id="cta"><h2>Ready to Elevate Your Business?</h2><p>Whether you need a custom AI voice agent, a new mobile app, or a marketing engine that actually delivers ROI—let’s build it together.</p><a class="btn" href="#contact">Get Your Free Proposal</a><small>Prefer email? Reach us at <a href="mailto:hello@eleven-cube.com">hello@eleven-cube.com</a></small></section>
+
+<style>
+.con{background:radial-gradient(50vw 60vh at 0 65%,#07402d,transparent 75%)}
+.con .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(48px,7vw,110px)}
+.con h2{font-size:clamp(34px,4.300vw,58px)}.con .lead{margin:22px 0 40px;font-size:19px}
+dl{margin:0;display:grid;gap:18px}dt{font-size:15px;color:var(--soft)}dd{margin:0;font-size:19px}dd.no{color:#a9cdbd;font-size:16px;border-bottom:1px dashed #3aa37d;width:fit-content}
+.note{margin-top:36px;padding-top:26px;border-top:1px solid var(--line);color:#c4dacf}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px;align-content:start}.w{grid-column:1/-1}
+label,legend{font-size:15px;color:#cfe4da}label small{font-size:14px;color:var(--soft)}
+input:not([type=checkbox]),select,textarea{display:block;width:100%;margin-top:8px;min-height:54px;padding:13px 16px;font:inherit;font-size:17px;color:var(--ink);background:rgba(6,34,24,.75);border:1px solid rgba(150,235,198,.26);border-radius:12px;transition:border-color .2s}
+textarea{min-height:140px;resize:vertical;line-height:1.5}::placeholder{color:#86a698}input:focus,select:focus,textarea:focus{border-color:var(--mint);outline:1px solid var(--mint)}
+select option{background:#04150f}fieldset{border:0;padding:0;margin:0}.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.chips label{position:relative;cursor:pointer}.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips span{display:flex;align-items:center;min-height:46px;padding:8px 16px;border:1px solid rgba(150,235,198,.26);border-radius:12px;line-height:1.3;transition:background .2s}.chips label:hover span{border-color:var(--mint)}
+.chips input:checked+span{background:var(--btn);color:#01130c;border-color:transparent}.chips input:focus-visible+span{outline:2px solid var(--mint);outline-offset:3px}
+#err{color:#ffc9b8;margin:0}#err:empty{display:none}#done{padding:40px;border-radius:22px;background:linear-gradient(150deg,#0f5b41,#04150f);align-self:start}#done h3{margin-bottom:14px}#done p+p{margin-top:18px}
+@media(max-width:860px){.con .wrap{grid-template-columns:minmax(0,1fr)}}@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}#done{padding:28px 24px}}
+</style>
+<section class="sec con" id="contact"><div class="wrap">
+<div><p class="tag">Get In Touch</p><h2 class="grad">Let’s Build Something Remarkable Together</h2><p class="lead soft">Tell us about your project, and our team will get back to you within 24 hours with a tailored game plan.</p>
+<dl><div><dt>Email</dt><dd><a href="mailto:hello@eleven-cube.com">hello@eleven-cube.com</a></dd></div><div><dt>Phone / WhatsApp</dt><dd class="no">+91 number to be added</dd></div><div><dt>Location</dt><dd class="no">Office address to be added</dd></div><div><dt>Working hours</dt><dd>Monday – Saturday, 9:30 AM – 7:00 PM IST</dd></div></dl>
+<p class="note">Need a fast audit of your current website, ad account, or workflow? Drop a link in the form and we’ll review it before our call.</p></div>
+<form id="form" novalidate>
+<label for="fn">Full Name<input id="fn" name="name" autocomplete="name" required></label>
+<label for="em">Work Email<input id="em" name="email" type="email" autocomplete="email" required></label>
+<label for="ph">Phone / WhatsApp Number <small>(optional)</small><input id="ph" name="phone" type="tel" autocomplete="tel"></label>
+<label for="co">Company Name / Website <small>(optional)</small><input id="co" name="company" autocomplete="organization"></label>
+<fieldset class="w"><legend>What can we help you with?</legend><div class="chips">
+<label><input type="checkbox" id="h1"><span>Web / App Development</span></label><label><input type="checkbox" id="h2"><span>Custom Software Development</span></label><label><input type="checkbox" id="h3"><span>AI Automations / Chatbots / Voice Agents</span></label><label><input type="checkbox" id="h4"><span>Performance Marketing (Meta / Google Ads)</span></label><label><input type="checkbox" id="h5"><span>Social Media Management</span></label><label><input type="checkbox" id="h6"><span>Graphic Design &amp; Video Editing</span></label><label><input type="checkbox" id="h7"><span>Full-Stack Growth (IT + Marketing)</span></label></div></fieldset>
+<label class="w" for="bu">Estimated Project Budget <small>(optional)</small><select id="bu"><option value="">Select a range</option><option>Under $1,000 / ₹75,000</option><option>$1,000 – $5,000 / ₹75,000 – ₹4,00,000</option><option>$5,000 – $15,000 / ₹4,00,000 – ₹12,00,000</option><option>$15,000+ / ₹12,00,000+</option><option>Not sure yet — let’s discuss</option></select></label>
+<label class="w" for="ms">Tell us about your project &amp; goals<textarea id="ms" placeholder="E.g., We want to automate our inbound leads with an AI voice agent and scale our Meta ads..."></textarea></label>
+<p class="w" id="err" role="alert"></p>
+<button class="btn go w" type="submit">Send Project Inquiry</button>
+</form>
+<div id="done" hidden tabindex="-1"><h3>Thanks for reaching out to Eleven-Cube!</h3><p>We’ve received your details and a strategist will contact you within 24 business hours.</p><p>Want to skip the wait? <a href="mailto:hello@eleven-cube.com?subject=Book%20a%20call">Book a call directly here</a>.</p><p class="todo">Design preview: this form is not connected yet, so nothing was sent.</p></div>
+</div></section>
+</main>
+
+<style>
+footer{padding:80px var(--gut) 32px;border-top:1px solid var(--line);background:linear-gradient(var(--black),#04180f)}
+.ft{display:grid;grid-template-columns:minmax(0,1.500fr) minmax(0,1fr) minmax(0,1fr);gap:48px}.ft p{margin-top:14px;max-width:22em}.ft h3{font-size:17px;letter-spacing:0;margin-bottom:12px}.ft ul{list-style:none;margin:0;padding:0}.ft li{padding:5px 0;color:var(--soft)}.ft a{text-decoration:none}.ft a:hover{color:var(--mint)}
+.end{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:64px;padding-top:24px;border-top:1px solid var(--line);font-size:15px;color:var(--soft)}.end span:first-child{margin-right:auto}
+@media(max-width:760px){.ft{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 20px}.ft>:first-child{grid-column:1/-1}}
+</style>
+<footer><div class="wrap"><div class="ft">
+<div><a class="logo" href="#top"><svg aria-hidden="true"><use href="#cube"/></svg>Eleven-Cube</a><p class="soft">Full-stack IT, AI Automation, and Digital Marketing Agency.</p></div>
+<div><h3>Services</h3><ul><li>Web &amp; App Development</li><li>AI Chatbots &amp; Voice Agents</li><li>Custom Software</li><li>Performance Marketing</li><li>Video &amp; Design</li></ul></div>
+<div><h3>Contact</h3><ul><li>eleven-cube.com</li><li><a href="mailto:hello@eleven-cube.com">hello@eleven-cube.com</a></li><li>LinkedIn</li><li>Instagram</li><li>X</li></ul></div>
+</div><div class="end"><span>© 2026 Eleven-Cube. All rights reserved.</span><span>Privacy Policy</span><span>Terms of Service</span></div></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,ease=(a,b,v)=>{const t=clamp((v-a)/(b-a));return t*t*(3-2*t)};
+root.classList.add(still?'still':'js');
+
+/* ---- client case studies ---- */
+const clients=[
+{n:'Fracspace',u:'fracspace.com',i:'PropTech / Fractional Real Estate',s:'Digital solutions and growth support tailored for modern fractional real estate ownership.',
+ v:['Web Development','Investor Mobile App Development','Content & Blog Strategy','Performance Marketing (Meta Ads)'],
+ c:'Fractional real estate was a new concept for many buyers, making market education essential before anyone would commit to an investment. Beyond generating demand, Fracspace needed a seamless, transparent way for investors to track their ownership after purchasing.',
+ o:'We delivered a full-stack web, app, and marketing ecosystem.',
+ l:[['Education & Web','Built the website and published educational blogs explaining how fractional ownership works to build trust and organic credibility.'],['Lead Generation','Launched targeted Meta ad campaigns to capture qualified buyer leads and drive sales.'],['Custom Investor App','Developed a dedicated mobile app allowing buyers to track their property portfolio, payouts, and asset performance in real time.']],
+ k:[['200+','fractions sold'],['200+','customers']],r:'Featured in Forbes DGEMS Select 200 and other leading publications.'},
+{n:'Atithis Academy',u:'atithis.academy',i:'Hotel Management & Hospitality Education',s:'Helping a premier hospitality academy attract, engage, and convert aspiring industry leaders.',
+ v:['Web Development','Graphic Design','Social Media Management'],
+ c:'Prospective students and parents need clear, accessible information on courses, curriculum, and academy credentials—alongside a consistent visual presence to stay top-of-mind.',
+ o:'We developed the academy website to clearly present its programs and offerings, supported by ongoing graphic design and social media management to build authority and engagement.',
+ r:'Courses, curriculum, and credentials now live in one clear website, with design and social media handled by the same team.'},
+{n:'Altaira',u:'altaira.lk',i:'Fractional Real Estate & Resort Hospitality',s:'Elevating digital brand presence and investor acquisition for a standout resort destination.',
+ v:['Web Development','Digital Marketing','Go-To-Market Lead Generation'],
+ c:'Investors evaluating fractional resort ownership need a clear, immersive view of the property’s features and amenities—alongside a structured go-to-market engine to generate qualified buyer leads.',
+ o:'We built a website designed to showcase the property’s features and amenities so prospective investors can evaluate the opportunity and buy fractions with confidence, backed by digital marketing solutions to drive leads and launch the offering into the market.',
+ r:'Investors can explore the property’s features and amenities in one place, with lead generation supporting the market launch.'},
+{n:'Journeys of Life',u:'journeysoflife.co',i:'Video Editing & Creative Production',s:'Collaborating with creative storytellers to present their craft and scale digital reach.',
+ v:['Web Development','Social Media Management'],
+ c:'A video editing firm needs a clean digital home to present its capabilities and an active social presence that keeps its brand visible to creators and clients.',
+ o:'We built their website and handle their social media management to highlight their editing craft, strengthen brand recall, and support inbound inquiries.',
+ r:'The firm has a dedicated home for its editing work and an actively managed social presence behind it.'},
+{n:'Dhobhighaat',u:'dhobhighaat.com',i:'On-Demand Laundry & Local Services',s:'Modernizing local service operations with streamlined tech and targeted customer acquisition.',
+ v:['Web Development','WhatsApp-Based Order Management','Social Media Management'],
+ c:'Local laundry customers expect fast, low-friction booking and updates without navigating complex portals, while the business needs steady local awareness.',
+ o:'We delivered a website paired with WhatsApp-based order management for laundry services—streamlining how orders are placed and coordinated—backed by social media management.',
+ r:'Orders are placed and coordinated on WhatsApp, so customers have no separate portal to learn.'},
+{n:'XportScore',u:'xportscore.com',i:'Import & Export / Global Trade Services',s:'Strengthening digital infrastructure and B2B visibility for global trade operations.',
+ c:'B2B trade and logistics platforms need rock-solid credibility, clear data presentation, and streamlined digital processes to serve international clients.',
+ o:'A stronger digital foundation built to attract and convert global trade partners.'},
+{n:'Iva Essentials',u:'ivaessentials.com',i:'D2C E-Commerce / Pooja Kits & Spiritual Essentials',s:'Building a seamless online shopping experience and digital growth engine for curated spiritual and pooja essentials.',
+ v:['Custom E-Commerce Development','Digital Marketing Solutions'],
+ c:'Selling curated pooja kits and essentials online calls for a tailored storefront that honors tradition while making browsing and checkout effortless, paired with campaigns that capture seasonal demand.',
+ o:'We built a custom e-commerce website specifically for their catalog and paired it with targeted marketing solutions to drive discovery, conversions, and repeat orders.',
+ r:'A custom storefront shaped around the pooja kit catalog, with marketing in place for seasonal demand and repeat orders.'}];
+const x=t=>t.replace(/&/g,'&amp;');
+$('#clients').innerHTML=clients.map((c,i)=>`<article class="cl${i?'':' open'}"><button aria-expanded="${!i}" aria-controls="c${i}"><strong>${c.n}</strong><span>${x(c.i)}</span><i></i></button><div class="fold" id="c${i}"><div><div class="case"><div><p class="sum">${c.s}</p>${c.v?`<h4>Services provided</h4><ul class="sv">${c.v.map(v=>`<li>${x(v)}</li>`).join('')}</ul>`:''}<a href="https://${c.u}">${c.u}</a></div><div><h4>The challenge</h4><p>${c.c}</p><h4>Our solution</h4><p>${c.o}</p>${c.l?`<dl>${c.l.map(l=>`<div><dt>${x(l[0])}</dt><dd>${l[1]}</dd></div>`).join('')}</dl>`:''}</div>${c.r?`<div class="res"><h4>${c.k?'The result':'The outcome'}</h4><div>${(c.k||[]).map(k=>`<p class="num"><b>${k[0]}</b>${k[1]}</p>`).join('')}<p class="out">${c.r}</p></div></div>`:''}</div></div></div></article>`).join('');
+$('#clients').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const me=b.parentNode,was=me.classList.contains('open');$$('.cl').forEach(c=>{const o=c===me&&!was;c.classList.toggle('open',o);c.firstChild.setAttribute('aria-expanded',o)})});
+
+/* ---- voice waveform, manifesto words ---- */
+let bars='';for(let i=0;i<41;i++){const h=12+Math.abs(Math.sin(i*.9)*Math.cos(i*.37))*96*Math.exp(-(((i-20)/13)**2));bars+=`<rect x="${29+i*9.900}" y="${150-h/2}" width="4.500" height="${h}" rx="2.200" fill="${Math.abs(i-20)<9?'#b9fae0':'#27a87a'}"/>`}
+$('#wave').insertAdjacentHTML('beforeend',bars);
+const say=$('#say');say.innerHTML=say.textContent.split(' ').map(w=>`<span${w.includes('Eleven')?' style="white-space:nowrap"':''}>${w}</span>`).join(' ');const words=[...say.children];
+
+/* ---- navigation and smooth scroll ---- */
+let lenis=null;if(!still&&window.Lenis){try{lenis=new Lenis({lerp:.085,wheelMultiplier:.95,smoothWheel:true})}catch(e){}}
+const nav=$('#nav'),menu=$('#menu'),shut=()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded',false);menu.textContent='Menu'};
+menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o);menu.textContent=o?'Close':'Menu'});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=$(a.getAttribute('href'));if(!t)return;e.preventDefault();shut();
+ if(lenis)lenis.scrollTo(t,{duration:1.500,easing:x=>1-(1-x)**4});else t.scrollIntoView({behavior:still?'auto':'smooth'});try{history.replaceState(null,'',a.getAttribute('href'))}catch(_){}});
+
+/* ---- form ---- */
+$('#form').addEventListener('submit',e=>{e.preventDefault();const f=e.target,err=$('#err');let m='',at;
+ if(!f.fn.value.trim()){m='Enter your full name.';at=f.fn}else if(!f.em.value||!f.em.validity.valid){m='Enter a valid work email, like name@company.com.';at=f.em}else if(!f.querySelector('input[type=checkbox]:checked')){m='Choose at least one thing we can help with.';at=$('#h1')}
+ err.textContent=m;if(m){at.focus();return}f.reset();f.hidden=true;const d=$('#done');d.hidden=false;d.focus()});
+
+/* ---- 3D cube ---- */
+let gl=null;const canvas=$('#gl');
+try{
+ const T=THREE,r=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
+ r.outputEncoding=T.sRGBEncoding;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.05;
+ const sc=new T.Scene(),cam=new T.PerspectiveCamera(28,1,.1,60);cam.position.z=14;
+ // studio of soft green light panels, used only for reflections
+ const env=new T.Scene();env.background=new T.Color('#010504');
+ [['#b8ffe2',9,[0,7,2],[7,.1,3]],['#18c98d',10,[-7,1,3],[.1,7,3]],['#0fae9a',6,[7,-1,1],[.1,8,2]],['#eafff6',10,[3,3,8],[1.200,6,.1]],['#0b6b4c',5,[0,-7,0],[9,.1,9]],['#1fd79a',6,[-3,-1,-8],[7,3,.1]]].forEach(([c,k,p,s])=>{const m=new T.Mesh(new T.BoxGeometry(...s),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(k)}));m.position.set(...p);env.add(m)});
+ const pm=new T.PMREMGenerator(r);sc.environment=pm.fromScene(env,.03).texture;
+ const key=new T.DirectionalLight('#d8fff0',.75);key.position.set(3,6,7);sc.add(key);
+ // bevelled cubelet
+ const s=.36,q=.08,sh=new T.Shape();sh.moveTo(-s+q,-s);sh.lineTo(s-q,-s);sh.quadraticCurveTo(s,-s,s,-s+q);sh.lineTo(s,s-q);sh.quadraticCurveTo(s,s,s-q,s);sh.lineTo(-s+q,s);sh.quadraticCurveTo(-s,s,-s,s-q);sh.lineTo(-s,-s+q);sh.quadraticCurveTo(-s,-s,-s+q,-s);
+ const geo=new T.ExtrudeGeometry(sh,{depth:s*2,bevelEnabled:true,bevelSize:.12,bevelThickness:.12,bevelSegments:5,curveSegments:5});geo.center();
+ const mats=[0,1,2].map(()=>[new T.MeshPhysicalMaterial({color:'#0b4631',metalness:.85,roughness:.2,clearcoat:1,clearcoatRoughness:.12,emissive:'#0fa673',emissiveIntensity:0}),new T.MeshPhysicalMaterial({color:'#1fd696',metalness:.35,roughness:.22,clearcoat:1,emissive:'#10b87c',emissiveIntensity:.3})]);
+ const grp=new T.Group();sc.add(grp);const bits=[],lit={'1,1,1':1,'-1,1,0':1,'1,0,-1':1,'0,0,1':1,'-1,-1,1':1,'1,-1,0':1,'0,1,-1':1};
+ for(let x=-1;x<2;x++)for(let y=-1;y<2;y++)for(let z=-1;z<2;z++){const l=1-y,m=new T.Mesh(geo,mats[l][lit[[x,y,z]]?1:0]);m.userData={x,y,z,l,k:.7+((x*7+y*13+z*5+40)%9)/12};grp.add(m);bits.push(m)}
+ // p, x, y (share of view), scale, tiltX, turnY, spread, layer gap, focused layer
+ const wide=[[0,.235,0,1,.5,.72,0,0,-1],[.07,.235,0,1,.5,.9,0,0,-1],[.22,0,.165,.49,.62,2,.62,0,-1],[.31,0,.165,.5,.6,2.450,.72,0,-1],[.44,-.22,0,.82,.4,3.700,0,.85,0],[.54,-.22,0,.82,.4,3.950,0,.85,0],[.65,-.22,0,.82,.4,5.200,0,.85,1],[.75,-.22,0,.82,.4,5.450,0,.85,1],[.86,-.22,0,.82,.4,6.700,0,.85,2],[1,-.22,0,.82,.4,7,0,.85,2]];
+ const tall=wide.map(k=>{const c=[...k];c[1]=0;c[2]=k[0]<.1?-.29:k[0]<.4?.12:.17;c[3]=k[0]<.1?.74:k[0]<.4?.86:.82;return c});
+ let W=0,H=0,vw=1,vh=1;const mx={x:0,y:0,cx:0,cy:0};
+ addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx.x=e.clientX/innerWidth-.5;mx.y=e.clientY/innerHeight-.5}},{passive:true});
+ const size=()=>{W=canvas.clientWidth;H=canvas.clientHeight;r.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<860?1.500:2));r.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();vh=2*14*Math.tan(14*Math.PI/180);vw=vh*cam.aspect};size();
+ const focus=[0,0,0];
+ gl={size,draw(p,t){const K=W<=860?tall:wide;let i=0;while(i<K.length-2&&p>K[i+1][0])i++;const a=K[i],b=K[i+1],e=ease(a[0],b[0],p),v=n=>mix(a[n],b[n],e);
+  mx.cx+=(mx.x-mx.cx)*.05;mx.cy+=(mx.y-mx.cy)*.05;
+  const fit=W<=860?Math.min(vw/5.600,vh/(H<720?14.500:12.500)):Math.min(1,vw/11.200);
+  grp.position.set(v(1)*vw,v(2)*vh+Math.sin(t*.7)*.05,0);grp.scale.setScalar(v(3)*fit);grp.rotation.set(v(4)+mx.cy*.18,v(5)+Math.sin(t*.35)*.07+mx.cx*.3,0);
+  const sp=v(6),gap=v(7),f=e<.5?a[8]:b[8];
+  for(const m of bits){const u=m.userData,o=.985*(1+sp*u.k);m.position.set(u.x*o,u.y*(o+gap),u.z*o);m.rotation.set(sp*u.z*.5*u.k,sp*u.x*.6*u.k,sp*u.y*.4)}
+  mats.forEach((m,n)=>{focus[n]+=((f===n?1:0)-focus[n])*.1;m[0].emissiveIntensity=focus[n]*.3;m[1].emissiveIntensity=.3+focus[n]*.35;const dim=f<0?.42:f===n?.6:.16;m.forEach(z=>z.envMapIntensity=mix(z.envMapIntensity,dim,.1))});
+  r.render(sc,cam)}};
+}catch(e){canvas.insertAdjacentHTML('afterend','<svg class="fallback" aria-hidden="true"><use href="#cube"/></svg>')}
+
+/* ---- scroll scenes ---- */
+const story=$('.story'),lays=$$('.lay').map(el=>({el,a:+el.dataset.a,b:+el.dataset.b})),hs=$('.hs'),track=$('#track'),how=$('.how'),steps=$$('.how li'),cta=$('#cta');
+let run=0,lastW=0;
+const layout=()=>{const big=innerWidth>980&&innerHeight>=620&&!still;hs.classList.toggle('on',big);how.classList.toggle('on',big&&innerHeight>=700);track.style.transform='';
+ run=big?track.scrollWidth-innerWidth:0;hs.style.height=big?run+innerHeight+'px':'';if(gl)gl.size()};
+layout();addEventListener('resize',()=>{if(innerWidth!==lastW||innerWidth>980){lastW=innerWidth;layout()}});document.fonts?.ready.then(layout);
+$$('.nav .btn').forEach(b=>b.addEventListener('click',()=>track.scrollBy({left:b.dataset.dir*(track.firstElementChild.offsetWidth+20),behavior:still?'auto':'smooth'})));
+const prog=el=>{const b=el.getBoundingClientRect();return clamp(-b.top/Math.max(1,b.height-innerHeight))};
+let p=null,h=0;
+const frame=ms=>{if(lenis)lenis.raf(ms);
+ const box=story.getBoundingClientRect(),goal=still?0:prog(story);p=p===null?goal:p+(goal-p)*.14;
+ if(box.bottom>0){if(!still)for(const l of lays){const o=ease(l.a-.05,l.a,p)*(1-ease(l.b,l.b+.05,p));l.el.style.opacity=o;l.el.style.visibility=o<.01?'hidden':'visible';l.el.style.transform=`translate3d(0,${(p<l.a?1-o:o-1)*46}px,0)`}if(gl)gl.draw(p,still?0:ms/1000)}
+ if(!still){
+  const sb=say.getBoundingClientRect(),sp=clamp((innerHeight*.82-sb.top)/(sb.height+innerHeight*.3))*(words.length+6);if(sb.bottom>0&&sb.top<innerHeight)words.forEach((w,i)=>w.style.opacity=mix(.24,1,clamp((sp-i)/6)));
+  if(run){h+=(prog(hs)-h)*.16;track.style.transform=`translate3d(${-h*run}px,0,0)`}
+  const pin=how.classList.contains('on'),q=prog(how);steps.forEach((s,i)=>{const on=pin?ease(i*.22,i*.22+.12,q+.12):ease(innerHeight*.85,innerHeight*.6,s.getBoundingClientRect().top);s.style.setProperty('--on',on)});
+  cta.style.setProperty('--c',1-clamp((innerHeight-cta.getBoundingClientRect().top)/(innerHeight*.75)));
+  requestAnimationFrame(frame)}};
+if(still)steps[0].style.setProperty('--on',1);
+requestAnimationFrame(frame);if(still)addEventListener('resize',()=>requestAnimationFrame(frame));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
