@@ -4,7 +4,7 @@ export default function Logo({ href = "#top" }: { href?: string }) {
       <svg aria-hidden="true">
         <use href="#cube" />
       </svg>
-      Eleven-Cube
+      ElevenCube
     </a>
   );
 }

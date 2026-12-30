@@ -19,8 +19,8 @@ export default function Story() {
               </span>
             </h1>
             <p>
-              Eleven-Cube is your full-stack IT and digital marketing partner. From AI-powered automations and custom
-              software to high-converting performance marketing, we engineer the systems and campaigns that grow modern
+              ElevenCube is your full stack IT and digital marketing partner. From AI powered automations and custom
+              software to high converting performance marketing, we engineer the systems and campaigns that grow modern
               businesses.
             </p>
             <div className="row">

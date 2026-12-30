@@ -7,7 +7,7 @@ export default function Footer({ home = "#top" }: { home?: string }) {
         <div className="ft">
           <div>
             <Logo href={home} />
-            <p className="soft">Full-stack IT, AI Automation, and Digital Marketing Agency.</p>
+            <p className="soft">Full-stack IT, AI Automation, and Digital Marketing Company.</p>
           </div>
           <div>
             <h3>Services</h3>
