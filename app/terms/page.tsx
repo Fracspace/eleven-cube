@@ -71,7 +71,7 @@ export default function Terms() {
       <h2>9. Governing law</h2>
       <p>
         These Terms are governed by the laws of India. Any disputes will be subject to the jurisdiction of the courts
-        of <span className="no">city to be added</span>, India.
+        of Hyderabad, India.
       </p>
 
       <h2>10. Changes to these Terms</h2>

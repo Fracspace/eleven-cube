@@ -13,9 +13,9 @@ const help = [
 
 const budgets = [
   "Under $1,000 / ₹75,000",
-  "$1,000 to $5,000 / ₹75,000 to ₹4,00,000",
-  "$5,000 to $15,000 / ₹4,00,000 to ₹12,00,000",
-  "$15,000+ / ₹12,00,000+",
+  "$1,000 to $3,000 / ₹75,000 to ₹2,50,000",
+  "$3,000 to $5,000 / ₹2,50,000 to ₹4,00,000",
+  "$5,000+ / ₹4,00,000+",
   "Not sure yet, let’s discuss",
 ];
 
@@ -71,11 +71,11 @@ export default function Contact() {
             </div>
             <div>
               <dt>Phone / WhatsApp</dt>
-              <dd className="no">+91 number to be added</dd>
+              <dd><a href="tel:+919063448273">+91 9063448273</a></dd>
             </div>
             <div>
               <dt>Location</dt>
-              <dd className="no">Office address to be added</dd>
+              <dd>4th Floor, Dreamscape Hotel, MLA Colony, NBT Nagar, Road No. 12, Banjara Hills, Hyderabad, Telangana, 500034</dd>
             </div>
             <div>
               <dt>Working hours</dt>

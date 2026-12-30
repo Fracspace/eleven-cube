@@ -85,7 +85,7 @@ export default function Privacy() {
         Questions about this policy? Email <a href="mailto:hello@eleven-cube.com">hello@eleven-cube.com</a>.
       </p>
       <p>
-        Postal address: <span className="no">Office address to be added</span>
+        Postal address: 4th Floor, Dreamscape Hotel, MLA Colony, NBT Nagar, Road No. 12, Banjara Hills, Hyderabad, Telangana, 500034
       </p>
     </LegalPage>
   );
